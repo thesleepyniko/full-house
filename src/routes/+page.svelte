@@ -4,7 +4,7 @@
     import logo from '$lib/assets/logo.svg';
     import items from '$lib/assets/itemspreview.png';
     import DialougeBox from '$lib/components/DialougeBox.svelte';
-	import { isForInStatement } from 'typescript';
+    import orphflag from '$lib/assets/flag-orpheus-left.svg';
 
     const skipDialogue = browser && document.cookie.includes('skipDialogue=true');
     let initialActionPrompt = $state(!skipDialogue)
@@ -40,6 +40,10 @@
 
 <div class="jpg"></div>
 <div class="scanlines"></div>
+
+{#if landingPage}
+    <a href="https://hackclub.com" class="orpheus-flag"><img src={orphflag} alt="Orpheus flag" /></a>
+{/if}
 
 <svelte:window onclick={initialActionPrompt ? () => {
     initialActionPrompt = false;
@@ -208,6 +212,18 @@
 
     .orpheus-text {
         color: #AA706F;
+    }
+
+    .orpheus-flag {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 3;
+    }
+
+    .orpheus-flag img {
+        height: 5rem;
+        width: auto;
     }
 
     .reward-img {
