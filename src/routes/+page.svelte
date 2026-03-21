@@ -42,7 +42,7 @@
 <div class="scanlines"></div>
 
 {#if landingPage}
-    <a href="https://hackclub.com" class="orpheus-flag"><img src={orphflag} alt="Orpheus flag" /></a>
+    <a href="https://hackclub.com" class="orpheus-flag" transition:fade={{ duration: 500 }}><img src={orphflag} alt="Orpheus flag" /></a>
 {/if}
 
 <svelte:window onclick={initialActionPrompt ? () => {
@@ -181,7 +181,10 @@
         />
         <div class="faq">
             <h2>FAQ</h2>
-            <p>No questions have been asked yet...</p>
+            <p><strong>Q: </strong>Do I need to track my time?<br><strong>A: </strong>Yes, you must track your time via either <a href="https://hackatime.hackclub.com">Hackatime</a> or <a href="https://lapse.hackclub.com">Lapse</a></p>
+            <p><strong>Q: </strong>What <i>can</i> I get from this?<br><strong>A: </strong>You'll see closer to launch, but it's too early to say now. We have a few ideas though!</p>
+            <p><strong>Q: </strong>If I don't like my theme cards, can I reroll?<br><strong>A: </strong>Yes, but a limited number of times, so try not to get too greedy...</p>
+            <p><strong>Q: </strong>I have a question that's not on here!<br><strong>A: </strong>You can always ask @niko or in #full-house, both of which are on the <a href="https://hackclub.com/slack">Hack Club Slack!</a></p>
         </div>
         <footer class="landing-footer">
             <p>Made with &lt;3 by Niko :D</p>
