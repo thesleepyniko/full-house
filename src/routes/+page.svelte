@@ -206,6 +206,10 @@
 
 <style>
 
+    .orpheus-text {
+        color: #AA706F;
+    }
+
     .reward-img {
         height: 35vmin;
         object-fit: cover;
