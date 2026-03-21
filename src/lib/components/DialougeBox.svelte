@@ -43,6 +43,14 @@
         return seg.text.slice(0, visibleChars - start);
     }
 
+    function skip() {
+        if (!typingDone) {
+            visibleChars = totalChars;
+            typingDone = true;
+            ondone?.();
+        }
+    }
+
     $effect(() => {
         if (instant) {
             visibleChars = totalChars;
@@ -64,7 +72,7 @@
     });
 </script>
 
-<div class="orpheus-container" class:compact>
+<div class="orpheus-container" class:compact onclick={skip}>
     <img src={image} alt={imageAlt}>
     <div class="dialouge-container">
         <h2 class="orpheus-text">{name}</h2>
