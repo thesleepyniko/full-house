@@ -2,7 +2,9 @@
     import { browser } from '$app/environment';
     import { fade } from 'svelte/transition';
     import logo from '$lib/assets/logo.svg';
+    import items from '$lib/assets/itemspreview.png';
     import DialougeBox from '$lib/components/DialougeBox.svelte';
+	import { isForInStatement } from 'typescript';
 
     const skipDialogue = browser && document.cookie.includes('skipDialogue=true');
     let initialActionPrompt = $state(!skipDialogue)
@@ -20,6 +22,11 @@
         if (!initialActionPrompt && !orpheusDialougePrompt && !landingPage) {
             errorState = true;
         }
+    });
+
+    $effect(() => {
+        if (!browser) return;
+        document.body.style.overflow = landingPage ? '' : 'hidden';
     });
 
     const segments = [
@@ -102,7 +109,7 @@
         <div class="body-row">
             <div class="body-left">
                 <DialougeBox
-                    name="Orpheus"
+                    name="smol Orpheus"
                     subtitle="she seems helpful enough..."
                     text="Step 1 of this: You draw five theme cards, and you pick three that you like. These three will determine what you can and cannot build."
                     instant
@@ -135,7 +142,7 @@
             </div>
             <div class="body-right">
                 <DialougeBox
-                    name="Orpheus"
+                    name="smol Orpheus"
                     subtitle="okay the card count is getting ridiculous"
                     text="Step 2 of this: go and build. With your hours, you will eventually earn the chance to draw more cards. These can vary from extra challenges to reward cards, which you'll cash out at the end of your 'run' to earn rrewards."
                     instant
@@ -146,7 +153,7 @@
         <div class="body-row">
             <div class="body-left">
                 <DialougeBox
-                    name="Orpheus"
+                    name="smol Orpheus"
                     subtitle="profit???"
                     text="Finally, once all of your projects are shipped, cash out on those reward cards. Then, if you played your cards right, you will walk out a very rich person, and hopefully with some cool projects."
                     instant
@@ -154,17 +161,27 @@
                 />
             </div>
             <div class="body-right">
-                <div class="hand" style="--total: 5">
-                    <div class="card" style="--i: 0"></div>
-                    <div class="card" style="--i: 1"></div>
-                    <div class="card" style="--i: 2"></div>
-                    <div class="card" style="--i: 3"></div>
-                    <div class="card" style="--i: 4"></div>
-                </div>
+                <img class="reward-img" src={items} alt="Three white items, their identities unknown" />
             </div>
+        </div>
+        <DialougeBox
+            name="Orpheus"
+            subtitle="go get em!"
+            segments={[
+                { text: "What are you waiting for? RSVP, and maybe the "},
+                { text: "ringleader", class: "heidi-text" },
+                { text: " will let you into her shop." }
+            ]}
+            instant
+            compact
+        />
+        <div class="faq">
+            <h2>FAQ</h2>
+            <p>No questions have been asked yet...</p>
         </div>
         <footer class="landing-footer">
             <p>Made with &lt;3 by Niko :D</p>
+            <p>Open Sourced on <a href="https://github.com/thesleepyniko/full-house">GitHub</a></p>
         </footer>
     </div>
     {:else}
@@ -189,6 +206,11 @@
 
 <style>
 
+    .reward-img {
+        height: 35vmin;
+        object-fit: cover;
+    }
+
     .landing {
         color: white;
         padding: 3rem 0 2rem;
@@ -209,10 +231,19 @@
         grid-template-columns: 1fr 1fr;
         gap: 2rem;
         padding: 2rem;
-        max-width: 1400px;
+        max-width: min(1400px, 90vw);
         width: 100%;
         margin: 0 auto;
         box-sizing: border-box;
+    }
+
+    .faq {
+        max-width: min(1400px, 90vw);
+        width: 100%;
+        margin: 0 auto;
+        padding: 2rem;
+        box-sizing: border-box;
+        text-align: center;
     }
 
     .body-left {
@@ -331,6 +362,10 @@
         font-size: 1.6em;
     }
 
+    a {
+        color: white;
+        text-decoration: underline;
+    }
 
     /*
     * Fanning Cards
@@ -498,6 +533,11 @@
     :global(html, body) {
         margin: 0;
         padding: 0;
+        scrollbar-width: none;
+    }
+
+    :global(html::-webkit-scrollbar, body::-webkit-scrollbar) {
+        display: none;
     }
 
     :global(body) {

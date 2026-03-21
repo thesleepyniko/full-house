@@ -104,7 +104,7 @@
         grid-template-columns: 1fr 2fr;
         gap: 1rem;
         padding: 1rem;
-        max-width: 1100px;
+        max-width: min(1100px, 90vw);
         margin: auto;
         color: white;
         align-content: center;
